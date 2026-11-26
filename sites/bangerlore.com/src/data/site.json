@@ -2,7 +2,7 @@
   "title": "Bangerlore",
   "description": "Biannual invite-only gathering for the best of tech",
   "announcement": {
-    "text": "Bangerlore v6: Bangalore, 28 November 2026.",
+    "text": "Bangerlore v6: Bangalore, 19 December 2026.",
     "cta": "Want to attend? →",
     "href": "#attend",
     "opensAttend": true
@@ -10,7 +10,7 @@
   "nextEdition": {
     "label": "v6",
     "city": "Bangalore",
-    "date": "28 November 2026"
+    "date": "19 December 2026"
   },
   "editions": [
     {
