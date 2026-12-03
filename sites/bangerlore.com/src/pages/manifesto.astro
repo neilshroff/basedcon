@@ -9,7 +9,7 @@ import Lightbox from '@sites/shared/components/Lightbox.astro';
 import site from '../data/site.json';
 import { photos, grid, lbIndex } from '../data/photos';
 
-const { editions, links } = site;
+const { editions, links, nextEdition } = site;
 const imgProps = { widths: [400, 800], sizes: '(max-width: 480px) 100vw, (max-width: 760px) 50vw, 304px' };
 const kpis = [
     'no. of angel cheques raised at the party',
@@ -71,7 +71,7 @@ const kpis = [
                 {grid.map((p) => <Image src={p.src} alt={p.alt} {...imgProps} loading="lazy" data-lb={lbIndex(p)} class="clickable" />)}
             </div>
             <div class="ctas">
-                <button type="button" class="btn" data-open-attend>Want to attend?</button>
+                <a href={nextEdition.applyUrl} class="btn">Apply for an invite</a>
                 <a href="/hosts" class="btn btn-outline">Meet the hosts</a>
             </div>
         </div>

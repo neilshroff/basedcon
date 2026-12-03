@@ -44,7 +44,7 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
             <p class="summary">Biannual invite-only house party<br />~300 people, 5PM to 5AM</p>
             <div class="ctas">
                 <a href="/manifesto" class="btn">Party manifesto</a>
-                <button type="button" class="btn btn-outline" data-open-attend>Want to attend?</button>
+                <a href={nextEdition.applyUrl} class="btn btn-outline">Apply for an invite</a>
             </div>
         </div>
 
@@ -75,7 +75,7 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
         <div class="label">Next edition</div>
         <div class="next-body">
             <div><span class="edition">{nextEdition.label}</span> <span class="meta">· {nextEdition.city} · {nextEdition.date}</span></div>
-            <div class="next-cta"><button type="button" class="text-btn" data-open-attend>Keep me posted →</button></div>
+            <div class="next-cta"><a href={nextEdition.applyUrl} class="text-btn">Apply for an invite →</a></div>
         </div>
     </section>
 
