@@ -22,7 +22,7 @@ const eventSchema = eventDay ? {
     '@type': 'Event',
     name: `Bangerlore ${nextEdition.label}`,
     description: site.description,
-    startDate: `${eventDay}T16:00:00+05:30`,
+    startDate: `${eventDay}T17:00:00+05:30`,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: nextEdition.city, address: { '@type': 'PostalAddress', addressLocality: nextEdition.city, addressCountry: 'IN' } },
@@ -41,7 +41,7 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
         <div class="hero">
             <h1>banger<span class="wordmark-lore">lore</span></h1>
             <p class="tagline">tech parties you'd actually want to go to</p>
-            <p class="summary">Biannual invite-only house party<br />~300 vetted people, 4PM to 4AM</p>
+            <p class="summary">Biannual invite-only house party<br />~300 people, 5PM to 5AM</p>
             <div class="ctas">
                 <a href="/manifesto" class="btn">Party manifesto</a>
                 <button type="button" class="btn btn-outline" data-open-attend>Want to attend?</button>

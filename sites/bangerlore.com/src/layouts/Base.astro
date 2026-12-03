@@ -10,7 +10,7 @@ interface Props {
 const { title = site.title, description = site.description, schema } = Astro.props;
 const siteName = 'Bangerlore';
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
-const ogImage = new URL('/og.png?v=2', Astro.site);
+const ogImage = new URL('/og.png?v=3', Astro.site);
 const ld = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: new URL('/', Astro.site).href },
     ...(schema ? [{ '@context': 'https://schema.org', ...schema }] : []),
