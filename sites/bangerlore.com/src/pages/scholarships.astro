@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Modals from '../components/Modals.astro';
+
+const perks = [
+    { k: 'Flights', v: 'We fly you down to Bangalore and pay for your tickets.' },
+    { k: 'The party', v: 'An invite to Bangerlore, with ~300 people from tech, research and everything around it.' },
+    { k: '20 intros', v: 'We introduce you to 20 interesting people picked for what you are working on.' },
+];
+const who = ['school students', 'college students', 'dropouts', 'young professionals', 'anyone doing interesting things'];
+---
+
+<Base title="Scholarships — Bangerlore" description="Doing interesting things anywhere in India? We'll fly you to Bangalore, get you into Bangerlore and introduce you to 20 people. With Lagrange Point.">
+    <AnnouncementBar />
+
+    <div class="page">
+        <div class="col nav-wrap"><Nav page="scholarships" /></div>
+
+        <header class="col head">
+            <h1>Scholarships</h1>
+            <p class="lede">
+                If you're doing interesting things anywhere in India, whoever you are, and you want to explore Bangalore,
+                think about a move to the city, or just get a broad intro to the people here, we'd like to help. We'll fly you
+                down to BLR and pay for your flights, give you an invite to the party, and introduce you to 20 interesting
+                people who might be helpful for you.
+            </p>
+            <div class="ctas">
+                <button type="button" class="btn" data-open-scholarship>Apply for a scholarship</button>
+            </div>
+        </header>
+
+        <section class="col block label-grid">
+            <div class="label">What you get</div>
+            <div class="perks">
+                {perks.map((p) => (
+                    <div class="perk">
+                        <div class="perk-k">{p.k}</div>
+                        <div class="perk-v">{p.v}</div>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="col block label-grid">
+            <div class="label">Who it's for</div>
+            <div>
+                <ul class="who">{who.map((w) => <li>{w}</li>)}</ul>
+                <p class="note">No degree, title or follower count needed. Show us what you're building.</p>
+            </div>
+        </section>
+
+        <section class="col block label-grid">
+            <div class="label">In partnership with</div>
+            <a href="https://lagrangepoint.org/" class="partner" target="_blank" rel="noopener" aria-label="Lagrange Point">
+                <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 4" />
+                    <circle cx="60" cy="60" r="10" fill="var(--white)" />
+                    <circle class="body" cx="100" cy="60" r="5.5" fill="var(--ink-2)" />
+                    <g fill="var(--red)">
+                        <circle class="lp" cx="88" cy="60" r="3.4" />
+                        <circle class="lp" cx="112" cy="60" r="3.4" />
+                        <circle class="lp" cx="20" cy="60" r="3.4" />
+                        <circle class="lp" cx="80" cy="25.4" r="3.4" />
+                        <circle class="lp" cx="80" cy="94.6" r="3.4" />
+                    </g>
+                </svg>
+                <span class="partner-text">
+                    <span class="partner-name">Lagrange Point</span>
+                    <span class="partner-sub">hardware hackers · lagrangepoint.org →</span>
+                </span>
+            </a>
+        </section>
+
+        <section class="col block cta-row">
+            <p class="cta-text">Applications are open now. It takes two minutes.</p>
+            <button type="button" class="btn" data-open-scholarship>Apply for a scholarship</button>
+        </section>
+
+        <div class="spacer"></div>
+        <Footer page="scholarships" />
+    </div>
+    <Modals />
+</Base>
+
+<style>
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+    .nav-wrap { padding-top: 24px; }
+    .head { padding-top: 96px; padding-bottom: 64px; }
+    h1 {
+        margin-bottom: 28px;
+        font-size: clamp(48px, 7vw, 88px);
+        font-weight: 800;
+        line-height: .95;
+        letter-spacing: -.04em;
+        color: var(--white);
+    }
+    .lede { font-size: 22px; line-height: 1.5; max-width: 52ch; text-wrap: pretty; color: var(--ink); margin-bottom: 36px; }
+    .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .block { padding-top: 48px; padding-bottom: 56px; border-top: 1px solid var(--line); }
+
+    .perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; padding: 1px; }
+    .perk { background: var(--bg); box-shadow: 0 0 0 1px var(--line); padding: 18px; min-height: 150px; display: flex; flex-direction: column; gap: 10px; }
+    .perk-k { font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--white); }
+    .perk-v { font-size: 14px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+
+    .who { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .who li { font-size: 14px; color: var(--ink); border: 1px solid var(--line-soft); padding: 6px 12px; }
+    .note { font-size: 14px; color: var(--ink-2); }
+
+    .partner {
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        padding: 14px 22px 14px 14px;
+        border: 1px solid var(--line);
+        color: var(--white);
+        transition: background .15s, border-color .15s;
+    }
+    .partner:hover { background: var(--surface); border-color: var(--line-soft); color: var(--white); }
+    .orbit { width: 84px; height: 84px; flex: none; color: var(--ink); overflow: visible; }
+    .orbit .body, .orbit .lp { transform-origin: 60px 60px; }
+    .partner:hover .orbit .body, .partner:hover .orbit .lp { animation: orbit 6s linear infinite; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .partner:hover .orbit .body, .partner:hover .orbit .lp { animation: none; } }
+    .partner-text { display: flex; flex-direction: column; gap: 4px; }
+    .partner-name { font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+    .partner-sub { font-size: 13px; color: var(--ink-2); }
+    .partner:hover .partner-sub { color: var(--red); }
+
+    .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .cta-text { font-size: 18px; color: var(--ink); }
+    .spacer { flex: 1; }
+
+    @media (max-width: 760px) {
+        .perks { grid-template-columns: 1fr; }
+        .perk { min-height: 0; }
+    }
+    @media (max-width: 640px) {
+        .head { padding-top: 64px; padding-bottom: 48px; }
+        .lede { font-size: 19px; }
+    }
+</style>

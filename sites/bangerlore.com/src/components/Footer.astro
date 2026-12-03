@@ -2,7 +2,7 @@
 import site from '../data/site.json';
 
 interface Props {
-    page: 'home' | 'manifesto' | 'hosts';
+    page: 'home' | 'manifesto' | 'hosts' | 'scholarships';
 }
 
 const { page } = Astro.props;
@@ -10,6 +10,7 @@ const all = [
     { key: 'home', label: 'home', href: '/' },
     { key: 'manifesto', label: 'manifesto', href: '/manifesto' },
     { key: 'hosts', label: 'hosts', href: '/hosts' },
+    { key: 'scholarships', label: 'scholarships', href: '/scholarships' },
 ];
 const links = all.filter((p) => p.key !== page);
 ---

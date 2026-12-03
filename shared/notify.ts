@@ -11,6 +11,8 @@ export interface Submission {
     url: string | null;
     referrer: string | null;
     id: string;
+    // Extra labelled answers, shown after the bio (e.g. phone, "why").
+    fields?: Array<[label: string, value: string]>;
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -31,6 +33,7 @@ export async function notify(s: Submission): Promise<void> {
         '',
         s.bio,
         '',
+        ...(s.fields ?? []).flatMap(([k, v]) => [`${k}:`, v, '']),
         `— ${s.site} · ${s.event}`,
         s.referrer ? `from ${s.referrer}` : null,
         `id ${s.id}`,
@@ -43,6 +46,7 @@ export async function notify(s: Submission): Promise<void> {
   <p style="margin:0 0 4px"><a href="mailto:${esc(s.email)}" style="color:#e63946">${esc(s.email)}</a></p>
   ${s.url ? `<p style="margin:0 0 16px"><a href="${esc(s.url)}" style="color:#e63946">${esc(s.url)}</a></p>` : '<div style="height:12px"></div>'}
   <p style="margin:0 0 20px;font-size:17px;padding:14px 16px;background:#f3f1ec;border-left:3px solid #e63946">${esc(s.bio)}</p>
+  ${(s.fields ?? []).map(([k, v]) => `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b">${esc(k)}</p><p style="margin:0 0 16px;font-size:15px;white-space:pre-wrap">${esc(v)}</p>`).join('')}
   <p style="margin:0;font-size:13px;color:#6b6b6b">${esc(s.event)}${s.referrer ? ` · from ${esc(s.referrer)}` : ''}<br>Reply to this email to answer them directly.</p>
 </div>`.trim();
 

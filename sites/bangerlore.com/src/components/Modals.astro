@@ -39,6 +39,44 @@ const { nextEdition, links, contactTopics } = site;
     </div>
 </div>
 
+<div class="modal-scrim" id="scholarship" data-modal="scholarship" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scholarship-title">
+        <button type="button" class="modal-close" aria-label="Close" data-close>×</button>
+
+        <div data-sch-form>
+            <h2 class="modal-title" id="scholarship-title">Apply for a scholarship</h2>
+            <p class="modal-body">Flights to Bangalore, an invite to the party and 20 intros. Tell us what you're building.</p>
+            <form class="form" id="scholarship-form" novalidate>
+                <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+                <div class="row-2">
+                    <label class="field">Name<input type="text" name="name" required autocomplete="name" /></label>
+                    <label class="field">Phone<input type="tel" name="phone" required autocomplete="tel" placeholder="+91" /></label>
+                </div>
+                <div class="row-2">
+                    <label class="field">Email<input type="email" name="email" required autocomplete="email" /></label>
+                    <label class="field">Website or LinkedIn
+                        <span class="with-icon"><Icons name="link" /><input type="url" name="url" required placeholder="https://" autocomplete="url" /></span>
+                    </label>
+                </div>
+                <label class="field">What cool thing are you working on?<textarea name="project" rows="3" required></textarea></label>
+                <label class="field">Why are you looking to attend Bangerlore?<textarea name="why" rows="3" required></textarea></label>
+                <p class="form-error" data-error hidden></p>
+                <div class="form-foot">
+                    <span class="note">With <a href="https://lagrangepoint.org/" target="_blank" rel="noopener">Lagrange Point</a>.</span>
+                    <button type="submit" class="btn" data-submit>Apply</button>
+                </div>
+            </form>
+        </div>
+
+        <div data-sch-sent hidden>
+            <h2 class="modal-title">Application in</h2>
+            <p class="modal-body">Thanks. We read every one and will write to you either way.</p>
+            <button type="button" class="btn btn-sm" data-close>Done</button>
+            <span class="sent-timer" aria-hidden="true"></span>
+        </div>
+    </div>
+</div>
+
 <div class="modal-scrim" id="contact" data-modal="contact" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <button type="button" class="modal-close" aria-label="Close" data-close>×</button>
@@ -218,6 +256,7 @@ const { nextEdition, links, contactTopics } = site;
         const scrim = document.querySelector<HTMLElement>(`[data-modal="${name}"]`);
         if (!scrim) return;
         if (name === 'attend') resetAttend(scrim);
+        if (name === 'scholarship') resetSection(scrim, 'sch');
         if (name === 'contact' && from?.dataset.topic) {
             const sel = scrim.querySelector<HTMLSelectElement>('select[name=topic]');
             if (sel) { sel.value = from.dataset.topic; syncGmail(); }
@@ -236,9 +275,17 @@ const { nextEdition, links, contactTopics } = site;
         openScrim.hidden = true;
         openScrim = null;
         document.body.classList.remove('modal-open');
-        if (location.hash === '#attend' || location.hash === '#contact') history.replaceState(null, '', location.pathname);
+        if (location.hash === '#attend' || location.hash === '#contact' || location.hash === '#apply') history.replaceState(null, '', location.pathname);
         trigger?.focus();
         trigger = null;
+    }
+
+    function resetSection(scrim: HTMLElement, key: string) {
+        scrim.querySelector<HTMLElement>(`[data-${key}-form]`)!.hidden = false;
+        scrim.querySelector<HTMLElement>(`[data-${key}-sent]`)!.hidden = true;
+        const err = scrim.querySelector<HTMLElement>('[data-error]')!;
+        err.hidden = true;
+        err.textContent = '';
     }
 
     function resetAttend(scrim: HTMLElement) {
@@ -253,6 +300,8 @@ const { nextEdition, links, contactTopics } = site;
         const t = e.target as HTMLElement;
         const openAttend = t.closest<HTMLElement>('[data-open-attend]');
         if (openAttend) { e.preventDefault(); openModal('attend', openAttend); return; }
+        const openSch = t.closest<HTMLElement>('[data-open-scholarship]');
+        if (openSch) { e.preventDefault(); openModal('scholarship', openSch); return; }
         const openContact = t.closest<HTMLElement>('[data-open-contact]');
         if (openContact) { e.preventDefault(); openModal('contact', openContact); return; }
         if (t.closest('[data-close]')) { closeModal(); return; }
@@ -271,6 +320,42 @@ const { nextEdition, links, contactTopics } = site;
     });
 
     if (location.hash === '#attend') openModal('attend');
+    if (location.hash === '#apply' && location.pathname.startsWith('/scholarships')) openModal('scholarship');
+
+    // Scholarship application
+    const schForm = document.getElementById('scholarship-form') as HTMLFormElement;
+    schForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = schForm.querySelector<HTMLElement>('[data-error]')!;
+        err.hidden = true;
+        if (!schForm.reportValidity()) return;
+        const btn = schForm.querySelector<HTMLButtonElement>('[data-submit]')!;
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        try {
+            const body = Object.fromEntries(new FormData(schForm).entries());
+            const res = await fetch('/api/scholarship', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+            schForm.reset();
+            const scrim = schForm.closest<HTMLElement>('[data-modal]')!;
+            scrim.querySelector<HTMLElement>('[data-sch-form]')!.hidden = true;
+            const sent = scrim.querySelector<HTMLElement>('[data-sch-sent]')!;
+            sent.hidden = false;
+            sent.querySelector<HTMLElement>('button')?.focus();
+            autoClose = window.setTimeout(closeModal, 3000);
+        } catch (ex) {
+            err.textContent = (ex as Error).message;
+            err.hidden = false;
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Apply';
+        }
+    });
 
     // Want to attend?
     const attendForm = document.getElementById('attend-form') as HTMLFormElement;

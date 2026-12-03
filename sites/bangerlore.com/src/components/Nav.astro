@@ -3,15 +3,16 @@ import site from '../data/site.json';
 import Mark from './Mark.astro';
 
 interface Props {
-    page: 'home' | 'manifesto' | 'hosts';
+    page: 'home' | 'manifesto' | 'hosts' | 'scholarships';
 }
 
 const { page } = Astro.props;
 const pages = [
     { key: 'manifesto', label: 'manifesto', href: '/manifesto' },
     { key: 'hosts', label: 'hosts', href: '/hosts' },
+    { key: 'scholarships', label: 'scholarships', href: '/scholarships' },
 ];
-const others = page === 'home' ? pages.filter((p) => p.key === 'hosts') : pages;
+const others = page === 'home' ? pages.filter((p) => p.key !== 'manifesto') : pages;
 ---
 
 <nav class="nav">

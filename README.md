@@ -41,6 +41,7 @@ Export (JSON, or add `&format=csv`):
 
 - `https://basedcon.xyz/api/invites?key=<INVITES_ADMIN_KEY>`
 - `https://bangerlore.com/api/attendees?key=<ATTEND_ADMIN_KEY>`
+- `https://bangerlore.com/api/scholarships?key=<ATTEND_ADMIN_KEY>` (scholarship applications from /scholarships, run with Lagrange Point)
 
 Site copy lives in each site's `src/data/site.json`.
 
