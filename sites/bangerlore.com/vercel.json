@@ -10,6 +10,11 @@
       "source": "/v6",
       "destination": "https://partiful.com/e/lKNqZ0NNpjKLPqTA97P2",
       "permanent": false
+    },
+    {
+      "source": "/crm",
+      "destination": "https://bangerlore-crm.jolly-shrew-4552.chatgpt.site/",
+      "permanent": false
     }
   ]
 }
