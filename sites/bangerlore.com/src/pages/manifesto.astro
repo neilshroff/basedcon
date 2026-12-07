@@ -40,11 +40,11 @@ const kpis = [
         <section class="col chapter label-grid">
             <div class="chapter-head"><div class="num">02</div><div class="title">Who</div></div>
             <div class="body">
-                <p>We vet every single attendee, including some of the best engineers, hackers, scientists, researchers, designers, lawyers and investors we've met over time (80%) + some friends &amp; family of ours from all phases of life (15%) + interesting people with no circle who have just moved to the city (5%).</p>
+                <p>We vet every single attendee, including some of the best founders, engineers, hackers, scientists, researchers, designers, lawyers and investors. Our friends, family and other people we've met over time (60%) + newcomers they refer and bring in (25%) + people completely new to our circles: new to the city, flying in and so on (15%).</p>
                 <div class="bar" aria-hidden="true">
-                    <div class="seg a">80% people we've met over time</div>
-                    <div class="seg b">15% friends &amp; family</div>
-                    <div class="seg c">5%</div>
+                    <div class="seg a">60%<span class="lbl"> friends, family &amp; people we've met</span></div>
+                    <div class="seg b">25%<span class="lbl"> who they bring</span></div>
+                    <div class="seg c">15%<span class="lbl"> new</span></div>
                 </div>
             </div>
         </section>
@@ -111,17 +111,17 @@ const kpis = [
 
     .bar {
         display: grid;
-        grid-template-columns: 4fr 3fr 1fr;
+        grid-template-columns: 60fr 25fr 15fr;
         gap: 3px;
         margin-bottom: 22px;
         font-size: 13px;
         font-weight: 600;
         color: var(--bg);
     }
-    .seg { padding: 12px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .seg { padding: 12px 10px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .seg.a { background: var(--red); }
     .seg.b { background: var(--ink); }
-    .seg.c { background: var(--ink-2); padding: 12px 8px; }
+    .seg.c { background: var(--ink-2); }
 
     .kpis { list-style: none; padding: 0; margin-bottom: 22px; display: grid; }
     .kpis li {
@@ -145,6 +145,7 @@ const kpis = [
         .head { padding-top: 64px; padding-bottom: 48px; }
         .tagline { font-size: 20px; }
         .bar { font-size: 12px; }
+        .bar .lbl { display: none; }
     }
     @media (max-width: 900px) { .chapter-head { padding-top: 0; } }
 </style>
