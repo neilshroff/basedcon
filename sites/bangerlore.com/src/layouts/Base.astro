@@ -10,7 +10,8 @@ interface Props {
 const { title = site.title, description = site.description, schema } = Astro.props;
 const siteName = 'Bangerlore';
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
-const ogImage = new URL('/og.png?v=3', Astro.site);
+const ogImage = new URL('/bangerlore-social-cover-v6.jpg', canonical);
+const ogImageAlt = 'The Bangerlore wordmark in red and white on a dark background.';
 const ld = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: new URL('/', Astro.site).href },
     ...(schema ? [{ '@context': 'https://schema.org', ...schema }] : []),
@@ -38,6 +39,8 @@ const ld = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -45,6 +48,7 @@ const ld = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
 <body>
