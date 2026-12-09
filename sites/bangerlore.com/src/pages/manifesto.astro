@@ -71,7 +71,7 @@ const kpis = [
                 {grid.map((p) => <Image src={p.src} alt={p.alt} {...imgProps} loading="lazy" data-lb={lbIndex(p)} class="clickable" />)}
             </div>
             <div class="ctas">
-                <span class="btn btn-off" aria-disabled="true">See you next time</span>
+                <button type="button" class="btn btn-swap" aria-label="Applications are closed. See you next time."><span class="on">Apply for an invite</span><span class="off" aria-hidden="true">See you next time 👋</span></button>
                 <a href="/hosts" class="btn btn-outline">Meet the hosts</a>
             </div>
         </div>
