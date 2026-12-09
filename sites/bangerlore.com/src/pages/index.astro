@@ -74,12 +74,20 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
     <section class="col section label-grid">
         <div class="label">Next edition</div>
         <div class="next-body">
-            <div><span class="edition">{nextEdition.label}</span> <span class="meta">· {nextEdition.city} · {nextEdition.date}</span></div>
-            <div class="next-cta">
-                <a href={links.admissions} class="tip" target="_blank" rel="noopener" aria-describedby="invite-tip">
-                    How do invites work? <span class="tip-i" aria-hidden="true">i</span>
+            <div class="next-line">
+                <span class="edition">{nextEdition.label}</span> <span class="meta">· {nextEdition.city} · {nextEdition.date}</span>
+                <a href={links.admissions} class="tip" target="_blank" rel="noopener" aria-label="How do invites work?" aria-describedby="invite-tip">
+                    <span class="tip-i" aria-hidden="true">i</span>
                     <span class="tip-bubble" id="invite-tip" role="tooltip">Invites go through referrals. How we think about admissions →</span>
                 </a>
+            </div>
+            <div class="prev">
+                <div class="prev-label">Previous editions</div>
+                <ul class="prev-list">
+                    {[...editions].reverse().map((e) => (
+                        <li><a href={e.href} target="_blank" rel="noopener">{e.label}</a><span class="meta"> · {e.date}</span></li>
+                    ))}
+                </ul>
             </div>
         </div>
     </section>
@@ -142,7 +150,13 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
     .next-body { font-size: 17px; line-height: 1.5; }
     .edition { font-weight: 600; color: var(--white); }
     .meta { color: var(--ink-2); }
-    .next-cta { margin-top: 12px; font-size: 15px; }
+    .next-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+    .next-line .tip { margin-left: 6px; }
+    .prev { margin-top: 36px; }
+    .prev-label { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+    .prev-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15px; }
+    .prev-list a { color: var(--ink); font-weight: 600; }
+    .prev-list a:hover { color: var(--red); }
     .tip { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-weight: 600; }
     .tip:hover, .tip:focus-visible { color: var(--white); }
     .tip-i {
@@ -167,8 +181,10 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
     }
     .tip:hover .tip-bubble, .tip:focus-visible .tip-bubble { opacity: 1; transform: translate(0, -50%); }
     @media (max-width: 760px) {
+        .next-line { position: relative; }
+        .next-line .tip { position: static; }
         .tip-bubble { left: 0; top: calc(100% + 10px); transform: translateY(-4px); white-space: normal; max-width: min(300px, 80vw); }
-        .tip-bubble::after { right: auto; left: 16px; top: auto; bottom: 100%; margin-top: 0; border-right-color: transparent; border-bottom-color: var(--white); }
+        .tip-bubble::after { display: none; }
         .tip:hover .tip-bubble, .tip:focus-visible .tip-bubble { transform: none; }
     }
     @media (prefers-reduced-motion: reduce) { .tip-bubble { transition: none; } }
