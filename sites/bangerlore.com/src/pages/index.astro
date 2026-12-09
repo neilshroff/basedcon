@@ -44,7 +44,7 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
             <p class="summary">Biannual invite-only house party<br />~300 people, 5PM to 5AM</p>
             <div class="ctas">
                 <a href="/manifesto" class="btn">Party manifesto</a>
-                <a href={nextEdition.applyUrl} class="btn btn-outline">Apply for an invite</a>
+                <span class="btn btn-off" aria-disabled="true">See you next time</span>
             </div>
         </div>
 
@@ -75,7 +75,12 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
         <div class="label">Next edition</div>
         <div class="next-body">
             <div><span class="edition">{nextEdition.label}</span> <span class="meta">· {nextEdition.city} · {nextEdition.date}</span></div>
-            <div class="next-cta"><a href={nextEdition.applyUrl} class="text-btn">Apply for an invite →</a></div>
+            <div class="next-cta">
+                <a href={links.admissions} class="tip" target="_blank" rel="noopener" aria-describedby="invite-tip">
+                    How do invites work? <span class="tip-i" aria-hidden="true">i</span>
+                    <span class="tip-bubble" id="invite-tip" role="tooltip">Invites go through referrals. How we think about admissions →</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -138,6 +143,35 @@ const imgProps = { widths: [360, 720], sizes: '(max-width: 480px) 100vw, (max-wi
     .edition { font-weight: 600; color: var(--white); }
     .meta { color: var(--ink-2); }
     .next-cta { margin-top: 12px; font-size: 15px; }
+    .tip { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-weight: 600; }
+    .tip:hover, .tip:focus-visible { color: var(--white); }
+    .tip-i {
+        display: inline-grid; place-items: center;
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 1.5px solid currentColor;
+        font-size: 11px; font-weight: 800; font-style: italic; line-height: 1;
+    }
+    .tip-bubble {
+        position: absolute; left: calc(100% + 14px); top: 50%; z-index: 5;
+        width: max-content; white-space: nowrap;
+        padding: 8px 12px;
+        background: var(--white); color: var(--bg);
+        font-size: 13px; font-weight: 500; line-height: 1.4;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+        opacity: 0; transform: translate(-4px, -50%); pointer-events: none;
+        transition: opacity .15s, transform .15s;
+    }
+    .tip-bubble::after {
+        content: ''; position: absolute; right: 100%; top: 50%; margin-top: -6px;
+        border: 6px solid transparent; border-right-color: var(--white);
+    }
+    .tip:hover .tip-bubble, .tip:focus-visible .tip-bubble { opacity: 1; transform: translate(0, -50%); }
+    @media (max-width: 760px) {
+        .tip-bubble { left: 0; top: calc(100% + 10px); transform: translateY(-4px); white-space: normal; max-width: min(300px, 80vw); }
+        .tip-bubble::after { right: auto; left: 16px; top: auto; bottom: 100%; margin-top: 0; border-right-color: transparent; border-bottom-color: var(--white); }
+        .tip:hover .tip-bubble, .tip:focus-visible .tip-bubble { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tip-bubble { transition: none; } }
 
     .said-head {
         display: flex;

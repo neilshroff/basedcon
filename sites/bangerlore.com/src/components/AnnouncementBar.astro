@@ -3,9 +3,11 @@ import site from '../data/site.json';
 const { announcement } = site;
 ---
 
-<a href={announcement.href} class="announce">
-    {announcement.text} &nbsp;{announcement.cta}
-</a>
+{announcement.href ? (
+    <a href={announcement.href} class="announce">{announcement.text} &nbsp;{announcement.cta}</a>
+) : (
+    <div class="announce">{announcement.text} &nbsp;{announcement.cta}</div>
+)}
 
 <style>
     .announce {
@@ -17,5 +19,5 @@ const { announcement } = site;
         text-align: center;
         text-wrap: balance;
     }
-    .announce:hover { background: var(--white); color: var(--bg); }
+    a.announce:hover { background: var(--white); color: var(--bg); }
 </style>

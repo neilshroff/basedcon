@@ -3,14 +3,12 @@
   "description": "Bangalore house parties for the tech community.",
   "announcement": {
     "text": "Bangerlore v6: Bangalore, 19 December 2026.",
-    "cta": "Apply for an invite →",
-    "href": "/v6"
+    "cta": "Get a referral and apply now!"
   },
   "nextEdition": {
     "label": "v6",
     "city": "Bangalore",
-    "date": "19 December 2026",
-    "applyUrl": "/v6"
+    "date": "19 December 2026"
   },
   "editions": [
     {
@@ -47,7 +45,8 @@
     "lore": "https://x.com/search?q=bangerlore%20min_faves%3A15%20until%3A2026-01-01%20since%3A2024-05-01&src=typed_query&f=live",
     "basedcon": "https://basedcon.xyz",
     "faff": "https://usefaff.com",
-    "contactEmail": "neil.shroff@gmail.com"
+    "contactEmail": "neil.shroff@gmail.com",
+    "admissions": "https://x.com/neilshroff/status/2130218418389532926"
   },
   "contactTopics": [
     "Request an invite",
