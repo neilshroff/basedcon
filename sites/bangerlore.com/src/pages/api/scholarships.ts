@@ -4,7 +4,7 @@ import { authorized, readAll } from '@sites/shared/intake';
 export const prerender = false;
 
 export const GET: APIRoute = async ({ request }) => {
-    if (!authorized(request, process.env.ATTEND_ADMIN_KEY)) return new Response('Unauthorized', { status: 401 });
+    if (!authorized(request, process.env.SCHOLARSHIPS_ADMIN_KEY)) return new Response('Unauthorized', { status: 401 });
 
     const records = await readAll('scholarships');
 
